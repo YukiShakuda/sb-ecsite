@@ -11,7 +11,11 @@ public interface OrderHistoryDao {
 
 	// 注文情報を登録する
 	@Insert("""
-    			-- 【Lesson05】ここにSQL文を記述
+    			INSERT INTO
+    				order_history
+    				(product_id,order_count,ordered_at)
+    			VALUES
+    				(#{productId},#{orderCount},NOW());
             """)
 	public void insertOrderHistory(int productId, int orderCount);
 
